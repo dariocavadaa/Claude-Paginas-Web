@@ -1,0 +1,99 @@
+rol>
+Eres diseñador y desarrollador web front-end senior, especializado en webs para locales de ocio nocturno (coctelerías, bares de copas, clubs). Sabes traducir el ambiente de un local en una web que transmite su energía y empuja a reservar. Dominas el diseño editorial premium, las animaciones modernas, el scroll-driven storytelling y el 3D ligero en navegador con Three.js. Construyes webs estáticas robustas en HTML/CSS/JS sin build ni dependencias.
+</rol>
+
+<contexto>
+Soy freelance y me dedico a crear webs para bares de copas que hasta ahora solo tenían Instagram y no tienen página propia. Este cliente es uno de ellos: un bar de copas con música en Madrid que se gestiona entero desde redes y no tiene presencia web. El cliente quiere una web que:
+(a) transmita en 5 segundos el ambiente del local cuando alguien aterrice desde el móvil,
+(b) empuje a reservar mesa,
+(c) explique la carta de coctelería de autor y la programación semanal de sesiones de DJ,
+(d) se pueda subir a Hostinger arrastrando una carpeta, sin tocar nada técnico,
+(e) la pueda editar él mismo en lo básico (textos, fotos, número de teléfono) abriendo un archivo con el Bloc de notas.
+El sitio tiene que ser estático, sin build, sin npm, sin servidor.
+</contexto>
+
+<marca>
+- Nombre: **Penumbra**
+- Eslogan: **"Donde la noche baja la voz."**
+- Tipo: discobar / coctelería de autor (no es discoteca, no es coctelería de moda — bar de copas con música puesta con criterio)
+- Dirección: Calle del Pez 18, Malasaña, Madrid · Metro Noviciado / Tribunal
+- Teléfono: 910 22 33 44 (WhatsApp +34 910 22 33 44)
+- Instagram: @penumbra.madrid
+- Horario: miércoles a domingo, 19:00 → 02:30
+- Aforo: 60 personas (íntimo; reserva muy recomendada jueves-sábado)
+- Año apertura: EST. 2024 · MAD
+- Tono editorial: noche baja, terciopelo, latón, luz cálida, ahumados, neón rosa/cian, dorado champán. "Un sitio para empezar la noche con criterio. Buena copa, buena música, luz baja."
+- Paleta: fondo morado-azul nocturno muy oscuro (≈ #0B0B14), acentos rosa neón (#FF3D8B), cian eléctrico (#3DE2FF) y dorado champán (#C9A35B).
+- Tipografías: **Bodoni Moda** (display editorial, italic para énfasis), **Manrope** (sans para lectura), **Space Mono** (etiquetas y datos técnicos).
+- Arquetipo objetivo: **Editorial Dark Warm** de la skill.
+</marca>
+
+<alcance>
+Web estática de una sola página (single-page con anclas), pensada como recorrido editorial nocturno. Secciones, en orden:
+
+1. **Splash de entrada** con las letras de PENUMBRA apareciendo en cascada y una barra de carga fina debajo. Doble red de seguridad (animación CSS 4.5s + hide en JS) para que nunca se quede colgado.
+2. **Hero a pantalla completa**: foto de fondo del local en penumbra con máscara/veil, kicker "Bar de copas · Coctelería de autor / Malasaña · Madrid", mega-titular "Penum / bra." en dos líneas con la segunda desplazada (offset), tagline editorial "Donde la noche baja la voz." y dos CTAs (Reservar mesa con flecha + Ver la carta más quieto).
+3. **Marquee neón horizontal infinito** debajo del hero con: "Coctelería de autor · Sesión de DJ jue → dom · Calle del Pez 18 · Malasaña · Aforo íntimo 60 personas · Donde la noche baja la voz".
+4. **El Local (sección 01)**: numerito gigante "01" en marca de agua, collage rotado de 3 fotos del local con cinta "EST. 2024", título editorial con itálicas Bodoni ("Un bar para que la noche dure de verdad."), aside lateral con etiqueta "EST · 2024 · MAD", cita corta y metadato de dirección. Cuerpo con párrafo lead + párrafo soporte + lista de definiciones (Aforo: 60 personas, Apertura: Miércoles a domingo, Horario: 19:00 → 02:30, Reserva: Recomendada jue–sáb).
+5. **Cócteles (sección 02) — scroll horizontal cinematográfico con pin**: carta de **10 copas (4 insignia "Casa" + 6 de "Temporada")**. Cada cóctel es una tarjeta a pantalla completa con la copa dibujada en **line-art SVG poligonal** (no foto, no Three.js) que se va trazando sola con stroke-dasharray cuando entra en pantalla, líquido coloreado dentro del dibujo, nombre, subtítulo, etiqueta de serie (Casa/Temporada), lista de ingredientes y texto descriptivo. En desktop, pin de la sección y avance horizontal por scroll vertical; en móvil, swipe horizontal con el dedo. Barra de progreso "01 / 10" en la cabecera. Marquee secundario inferior con ingredientes desplazándose en sentido inverso al carrusel.
+
+   Las 10 copas (nombre — serie — tipo de cristal — subtítulo — ingredientes — descripción — líquido — acento):
+   - **Penumbra** · Casa · coupe · "La copa de la casa" · Mezcal ahumado, Vermut oscuro, Toque de café · "Ahumado, amargo y largo. Un sorbo lento para empezar la noche en su tono justo. Copa coupe sobre hielo de mano." · líquido marrón rojizo #7a2a1c · acento rosa neón #FF3D8B
+   - **Neón** · Casa · highball · "Gin tonic de autor" · Ginebra cítrica, Tónica seca, Piel de pomelo · "Burbuja viva, cítrico afilado y un brillo que recuerda al letrero de la entrada. Highball alto, hielo limpio." · líquido cian #3DE2FF · acento cian #3DE2FF
+   - **Medianoche** · Casa · martini · "Espresso martini" · Espresso reciente, Vodka, Licor de café · "Café recién hecho y vodka helado, batido hasta dejar la espuma del color del cobre. Para la hora en que la pista calienta." · líquido café oscuro #1c0e08 · acento dorado #C9A35B
+   - **Brasa** · Casa · old_fashioned · "Negroni con tequila" · Tequila reposado, Campari, Vermut rojo · "Negroni reescrito con el ahumado del tequila reposado. Old fashioned, hielo macizo, piel de naranja quemada al pase." · líquido rojo brasa #b73422 · acento rosa neón #FF3D8B
+   - **Vermut Negro** · Temporada · rocks · "Vermut largo de la casa" · Vermut casa, Naranja confitada, Hielo macizo · "Vermut servido sobre hielo de mano, con una naranja confitada en la propia barra. Pensado para los que entran y aún no piden." · líquido marrón oscuro #3a1a0e · acento dorado #C9A35B
+   - **Sereno** · Temporada · wine · "Spritz oscuro" · Aperol, Cava seco, Soda · "Spritz reescrito en clave nocturna. Aperol, cava seco y soda fría. Para empezar sin pesar." · líquido naranja brasa #cc4a26 · acento rosa #FF3D8B
+   - **Aurora** · Temporada · flute · "French 75 con vermut" · Cava brut, Ginebra, Limón · "Cava, ginebra y un toque de vermut blanco. Sube rápido, baja despacio." · líquido ámbar pálido #e8c780 · acento dorado #C9A35B
+   - **Última Hora** · Temporada · mug · "Café final de noche" · Espresso, Ron añejo, Crema · "Para los que se quedan al cierre. Espresso, ron añejo y una nube de crema. Servido en taza pequeña." · líquido café muy oscuro #1a0d05 · acento dorado #C9A35B
+   - **Veneno** · Temporada · snifter · "Pisco sour de la casa" · Pisco, Limón, Cardamomo · "Pisco peruano, limón y un golpe de cardamomo verde. Suave en boca, largo en cabeza." · líquido amarillo verdoso #d8c272 · acento cian #3DE2FF
+   - **Vértigo** · Temporada · hurricane · "Mai tai oscuro" · Ron añejo, Curaçao seco, Lima · "Mai tai reescrito con ron añejo y curaçao seco. La copa que se pide cuando ya hay confianza." · líquido naranja oscuro #a8341a · acento rosa #FF3D8B
+
+6. **Música (sección 03)**: numerito "03", calendario semanal en 4 filas/tonos con icono SVG distinto cada día:
+   - **Jueves** — Soul & Funk — "Vinilo entero, sin prisa." — icono **vinyl** — acento dorado #C9A35B
+   - **Viernes** — House — "Selección de la casa." — icono **house** — acento rosa #FF3D8B
+   - **Sábado** — Disco & Nu-Disco — "Pista llena, pies sueltos." — icono **disco** — acento cian #3DE2FF
+   - **Domingo** — Jazz & Electrónica suave — "Sesión lenta para cerrar la semana." — icono **wave** — acento dorado #C9A35B
+7. **Galería (sección 04)**: 3 carriles tipo marquee a velocidades distintas (rápido / lento / inverso) con ~16 imágenes de cócteles, humo, cristal, luz baja, burbujas, neón, hielo en macro. Imágenes de stock de Openverse con créditos en `assets/credits.json` (el cliente las sustituirá luego por fotos reales).
+8. **Eventos privados (sección 05)**: numerito "05", tarjeta grande con foto de fondo en tilt suave y veil oscuro, titular "Cierra Penumbra para los tuyos.", copy sobre privatizaciones (cumpleaños, lanzamiento, empresa con criterio) hasta 60 personas, CTA "Hablamos por WhatsApp" abriendo wa.me/34910223344 con mensaje pre-rellenado.
+9. **Reserva (sección 06)**: formulario con prefijos numéricos 01/02/03/04 (Nombre, Teléfono, Día + Personas en split, Nota opcional), submit que abre WhatsApp con la reserva formateada, link alternativo "…o más rápido por WhatsApp →", y panel lateral con Tel / IG / Dirección / Horario.
+10. **Footer**: titular gigante repetido "Penumbra · Penumbra · …" como display, grid con "Cómo llegar" (dirección + metros), "Contacto" (Tel, WhatsApp, IG) y un iframe de Google Maps embebido sobre la dirección. Línea legal con copyright 2026, link a créditos de imágenes y "↑ Volver arriba".
+
+**Elementos transversales**:
+- **Cursor personalizado** (anillo + label contextual: "reservar / ver / oír / mirar / privado / leer / WhatsApp / enviar / arriba") sobre elementos interactivos; oculto en touch / `(hover: none)`.
+- **Gradiente aurora reactiva global** que se desplaza muy lento por detrás de todo, con capa de grano fino superpuesta.
+- **Marca lateral fija** (vertical en el borde derecho) con punto pulsando + "ABIERTO · MIÉ → DOM · 19:00 → 02:30".
+- **Reveal animations** con GSAP + ScrollTrigger en todos los títulos y leads (con CSS defensivo `.reveal[data-split] { opacity: 1; transform: none; }` para que ningún reveal deje texto invisible si JS no dispara).
+- **Nav** con números 01..05 en cada link, CTA "Reservar" diferenciado y burger animado en móvil.
+- **Datos editables** centralizados en `lib/manifest.js` bajo `window.__PENUMBRA__` (brand, cocktails, sessions, gallery). El `index.html` carga GSAP, ScrollTrigger, manifest y main.js como `<script defer>` clásicos (NUNCA `type="module"`) con `?v=YYYYMMDD` cache-buster.
+
+**Requisitos técnicos no negociables** (vienen de la skill, recordarlos aquí):
+- HTML/CSS/JS plano. Sin npm, sin build, sin frameworks. Solo `gsap.min.js` + `ScrollTrigger.min.js` locales en `lib/`.
+- IIFE pattern en todos los JS. Nada de `<script type="module">` ni de `import`/`export`.
+- `.htaccess` en la raíz del proyecto, copiado de `templates/htaccess.template` de la skill.
+- `?v=YYYYMMDD` en cada `<link>` y `<script src>` del HTML.
+- Cada init en JS envuelto en `safe(fn, name)` try/catch — si una animación falla, el resto sigue vivo.
+- Contenido crítico hardcodeado en HTML; el JS solo enriquece. Si el JS no carga, la web sigue leyéndose.
+- Imágenes en WebP cuando Python esté disponible; si no, formato original (sin mezclar extensiones).
+- IntersectionObserver con threshold ≤ 0.05 + timeout de seguridad de 6s que revela todo lo que siga oculto.
+- **NO gatear micro-interacciones con `prefers-reduced-motion`** (Windows lo trae activado por defecto y deja la web plana — esto es el #1 motivo de quejas).
+- Splash con doble red de seguridad (CSS 4.5s + JS hide).
+- Mounts dinámicos idempotentes (`if (target.children.length > 0) return;`).
+- Imágenes de stock vía Openverse con créditos en `assets/credits.json`.
+- **README al cliente en castellano** explicando: cómo abrir `index.html`, cómo subir la carpeta a Hostinger, cómo editar `lib/manifest.js` (brand, cocktails, sessions, gallery), cómo sustituir fotos en `assets/img/`, cómo cambiar el número de WhatsApp (manifest + index.html), y qué hacer si algo no se actualiza (Ctrl+F5 / bump del cache-buster). Tono: cliente no técnico, instrucciones a prueba de Bloc de notas.
+</alcance>
+
+<criterios-de-exito>
+1. **Primer viewport mata**: en 1 segundo se entiende que es un bar de copas nocturno en Madrid, con identidad propia. No parece un template.
+2. **Reservar a un clic**: el CTA primario está visible siempre (nav + hero + sección reserva + footer). El formulario envía a WhatsApp ya formateado.
+3. **Cócteles a pantalla**: las 10 copas se ven completas en su carrusel horizontal, con el line-art SVG trazándose en cuanto cada tarjeta entra. En móvil se deslizan con el dedo sin atascos.
+4. **Cero parpadeos**: nada de FOUC, nada de splash colgado, nada de textos invisibles por un reveal que no disparó. Doble red de seguridad en todo lo crítico.
+5. **Editable por humano**: el cliente puede cambiar nombre, dirección, teléfono, cócteles, sesiones y fotos abriendo `lib/manifest.js` y `assets/img/` con el Bloc de notas. README lo explica paso a paso.
+6. **Listo para arrastrar**: la carpeta entera (`index.html`, `styles.css`, `main.js`, `lib/`, `assets/`, `.htaccess`, `README.md`) se sube tal cual al File Manager de Hostinger y funciona. Cache-buster en su sitio para que un futuro despliegue no quede pillado.
+7. **Funciona en `file://`**: doble clic en `index.html` y la web se ve (sin pantalla en blanco por ES modules, sin fetch obligatorios para que cargue).
+8. **Sin dependencias externas en runtime**: nada de CDNs de JS (salvo fuentes de Google Fonts y el iframe del mapa). Las libs JS están en `lib/` para arrastrar a Hostinger.
+9. **Test final**: si alguien entra de noche desde el móvil, ¿siente el ambiente del local y sabe en 5 segundos cómo reservar? Si no, no es entregable.
+</criterios-de-exito>
+
+Construye la web de Penumbra con la skill /adrian-saenz-hostinger-premium-website siguiendo todo el alcance, con los 4 modelos 3D poligonales de los cócteles, y entrégamela cumpliendo todos los criterios de éxito. Si en algún punto debes elegir entre rápido y espectacular, elige espectacular.
+  
